@@ -13,8 +13,9 @@ export async function startREPL(state: State) {
     }
 
     const commandName = words[0];
-    const cmd = commands[commandName];
+    const args = words.slice(1);
 
+    const cmd = commands[commandName];
     if (!cmd) {
       console.log(
         `Unknown command: "${commandName}". Type "help" for a list of commands.`
@@ -24,7 +25,7 @@ export async function startREPL(state: State) {
     }
 
     try {
-      await cmd.callback(state);
+      await cmd.callback(state, ...args);
     } catch (e) {
       console.log((e as Error).message);
     }
